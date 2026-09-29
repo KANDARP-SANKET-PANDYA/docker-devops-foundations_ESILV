@@ -6,7 +6,20 @@ secrets
 .docker-auth
 .gh-auth
 
-# STUDENT-TASK(TD02): complete the context policy. Exclude GitHub metadata,
-# evidence/submission packs, local environments, caches, logs, backups and
-# tests that are not required by the runtime image. Prove the effective
-# context instead of treating this comment as evidence.
+# Context policy exclusions
+.github/
+evidence/
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+logs/
+*.log
+backups/
+tests/
+.DS_Store

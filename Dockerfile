@@ -11,18 +11,45 @@ ENV PIP_DISABLE_PIP_VERSION_CHECK=1 \
 WORKDIR /build
 COPY requirements.txt ./
 
-# STUDENT-TASK(TD02): install the hash-locked dependencies into an artifact
-# that can be copied into a minimal runtime stage. Do not copy application
-# source before this dependency step.
+# Install hash-locked dependencies into an artifact directory
+RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
 
-# STUDENT-TASK(TD02): add a separate runtime stage that:
-# - consumes the same locked PYTHON_IMAGE argument;
-# - accepts APP_VERSION, GIT_SHA and SOURCE_URL build arguments;
-# - records OCI version, source and full Git revision labels;
-# - copies only the dependency artifact and required application files;
-# - creates and selects UID/GID 10001;
-# - exposes port 8000 and documents SIGTERM behavior;
-# - starts Gunicorn as the exec-form PID 1 command;
-# - implements a bounded liveness health check.
 
-# This builder-only scaffold is intentionally not a runnable submission.
+FROM ${PYTHON_IMAGE} AS runtime
+
+ARG APP_VERSION=1.0.0
+ARG GIT_SHA=unknown
+ARG SOURCE_URL=unknown
+
+LABEL org.opencontainers.image.version="${APP_VERSION}" \
+      org.opencontainers.image.source="${SOURCE_URL}" \
+      org.opencontainers.image.revision="${GIT_SHA}"
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1
+
+WORKDIR /app
+
+# Create unprivileged user UID/GID 10001
+RUN groupadd -g 10001 appgroup && \
+    useradd -u 10001 -g appgroup -m appuser
+
+# Copy installed python dependencies from builder
+COPY --from=builder /install /usr/local
+
+# Copy application files
+COPY app/ ./app/
+COPY wsgi.py ./
+
+# Secure file permissions for non-root user
+RUN chown -R appuser:appgroup /app
+
+USER 10001:10001
+
+EXPOSE 8000
+STOPSIGNAL SIGTERM
+
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+  CMD python3 -c "import urllib.request; urllib.request.urlopen(http://localhost:8000/healthz).read()" || exit 1
+
+ENTRYPOINT ["gunicorn", "--bind", "0.0.0.0:8000", "--workers", "2", "wsgi:application"]

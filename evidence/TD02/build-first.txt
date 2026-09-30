@@ -1,0 +1,70 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.62kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1.7
+#2 DONE 1.3s
+
+#3 docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#3 resolve docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e 0.1s done
+#3 DONE 0.1s
+
+#3 docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/python:3.12-slim@sha256:44ff437bba879d4941b710a369a8f19266aea34b29002807f0c487fabc9eec9b
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 310B done
+#5 DONE 0.0s
+
+#6 [builder 1/4] FROM docker.io/library/python:3.12-slim@sha256:44ff437bba879d4941b710a369a8f19266aea34b29002807f0c487fabc9eec9b
+#6 resolve docker.io/library/python:3.12-slim@sha256:44ff437bba879d4941b710a369a8f19266aea34b29002807f0c487fabc9eec9b 0.0s done
+#6 DONE 0.0s
+
+#7 [runtime 2/7] WORKDIR /app
+#7 CACHED
+
+#8 [internal] load build context
+#8 transferring context: 231B done
+#8 DONE 0.0s
+
+#9 [builder 2/4] WORKDIR /build
+#9 CACHED
+
+#10 [builder 3/4] COPY requirements.txt ./
+#10 CACHED
+
+#11 [builder 4/4] RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
+#11 CACHED
+
+#12 [runtime 3/7] RUN groupadd -g 10001 appgroup &&     useradd -u 10001 -g appgroup -m appuser
+#12 DONE 0.4s
+
+#13 [runtime 4/7] COPY --from=builder /install /usr/local
+#13 DONE 0.3s
+
+#14 [runtime 5/7] COPY app/ ./app/
+#14 DONE 0.1s
+
+#15 [runtime 6/7] COPY wsgi.py ./
+#15 DONE 0.1s
+
+#16 [runtime 7/7] RUN chown -R appuser:appgroup /app
+#16 DONE 0.3s
+
+#17 exporting to image
+#17 exporting layers
+#17 exporting layers 1.5s done
+#17 exporting manifest sha256:8cba5f6cb5c5be398f6ea75f492254685cf978e22c4cc1090ce35ca296174698 0.0s done
+#17 exporting config sha256:68f6e559261e8183af0d2b8144c4bad73954dea55b45cdc8a24b84cefc63b0ea 0.0s done
+#17 exporting attestation manifest sha256:289ff815e39ca4d0fc24372ae10b436ae4a35f36c12a411451358b25735b6d5c 0.0s done
+#17 exporting manifest list sha256:b0120023946620a9837bfb981e61fed96b7517f9e366fbd7cd3758c3ac19a083
+#17 exporting manifest list sha256:b0120023946620a9837bfb981e61fed96b7517f9e366fbd7cd3758c3ac19a083 0.0s done
+#17 naming to docker.io/library/delivery-api:46916cb04d4356b73d581308611b6fc199553b50 done
+#17 unpacking to docker.io/library/delivery-api:46916cb04d4356b73d581308611b6fc199553b50
+#17 unpacking to docker.io/library/delivery-api:46916cb04d4356b73d581308611b6fc199553b50 0.4s done
+#17 DONE 2.2s

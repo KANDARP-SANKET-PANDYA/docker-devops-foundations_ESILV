@@ -1,0 +1,4 @@
+ghcr.io/kandarp-sanket-pandya/docker-devops-foundations_esilv/delivery-api@sha256:0a72e39747aff4d1e9f545f48183d64a0fc41e338b01879e733e8930310a2b51: Pulling from kandarp-sanket-pandya/docker-devops-foundations_esilv/delivery-api
+Digest: sha256:0a72e39747aff4d1e9f545f48183d64a0fc41e338b01879e733e8930310a2b51
+Status: Image is up to date for ghcr.io/kandarp-sanket-pandya/docker-devops-foundations_esilv/delivery-api@sha256:0a72e39747aff4d1e9f545f48183d64a0fc41e338b01879e733e8930310a2b51
+ghcr.io/kandarp-sanket-pandya/docker-devops-foundations_esilv/delivery-api@sha256:0a72e39747aff4d1e9f545f48183d64a0fc41e338b01879e733e8930310a2b51

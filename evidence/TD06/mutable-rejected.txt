@@ -1,0 +1,1 @@
+ERROR: image must be an immutable lowercase GHCR @sha256:<64-hex> digest: delivery-api:mutable-tag

@@ -1,0 +1,2 @@
+captured_at_utc=2026-11-29T21:08:40Z
+previous_image=ghcr.io/kandarp-sanket-pandya/docker-devops-foundations_esilv/delivery-api@sha256:0a72e39747aff4d1e9f545f48183d64a0fc41e338b01879e733e8930310a2b51

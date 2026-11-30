@@ -61,7 +61,7 @@ jobs:
           fi
           grep -qE 'sha256:\[a-f0-9\]\{64\}' scripts/deploy.sh
           grep -qE 'sha256:\[a-f0-9\]\{64\}' scripts/rollback.sh
-          docker compose -f compose.yaml config --quiet
+          DELIVERY_API_IMAGE=ghcr.io/example/example/delivery-api@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef docker compose -f compose.yaml config --quiet
 
   build-publish:
     needs: validate
@@ -70,9 +70,6 @@ jobs:
     permissions:
       contents: read
       packages: write
-    outputs:
-      image_digest: ${{ steps.build.outputs.digest }}
-      image_ref: ${{ steps.meta.outputs.image_ref }}
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

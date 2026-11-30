@@ -1,0 +1,5 @@
+ Image ghcr.io/kandarp-sanket-pandya/docker-devops-foundations_esilv/delivery-api@sha256:0a72e39747aff4d1e9f545f48183d64a0fc41e338b01879e733e8930310a2b51 Pulling 
+ Image ghcr.io/kandarp-sanket-pandya/docker-devops-foundations_esilv/delivery-api@sha256:0a72e39747aff4d1e9f545f48183d64a0fc41e338b01879e733e8930310a2b51 error from registry: denied 
+time="2026-11-30T00:46:52+01:00" level=warning msg="WARNING: Some service image(s) must be built from source by running:\n    docker compose build delivery-api"
+Error response from daemon: error from registry: denied
+ERROR: deployment of ghcr.io/kandarp-sanket-pandya/docker-devops-foundations_esilv/delivery-api@sha256:0a72e39747aff4d1e9f545f48183d64a0fc41e338b01879e733e8930310a2b51 failed (exit 1)

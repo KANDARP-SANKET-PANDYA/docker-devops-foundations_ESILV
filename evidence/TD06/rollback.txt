@@ -1,0 +1,1 @@
+ERROR: recorded current-image and previous-image state files are required
